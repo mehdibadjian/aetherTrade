@@ -20,10 +20,39 @@ __pycache__/
 env/
 venv/
 .env
+.python-version
 
-# Build Artifacts
+# C++ Build Artifacts & Mocks
 build/
-dist/
+bin/
+obj/
+out/
+*.o
+*.obj
+*.so
+*.a
+*.lib
+*.exe
+*.out
+*_test
+hls/ap_int.h
+hls/hls_stream.h
+src/zmq.hpp
+
+# Xilinx FPGA Tooling (Vivado, Vitis)
+.Xil/
+*.log
+*.jou
+*.pb
+*.str
+*.dir/
+*.rpt
+*.vdi
+*.dcp
 *.xsa
 *.bit
 *.bin
+
+# IDEs
+.vscode/
+.idea/
