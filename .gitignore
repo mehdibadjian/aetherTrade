@@ -1,0 +1,27 @@
+# OS X
+.DS_Store
+**/.DS_Store
+
+# Gemini CLI Agent Folder (contains local state/credentials)
+.gemini/
+
+# Spec Kit Transient State
+.specify/memory/
+.specify/feature.json
+.specify/init-options.json
+
+# Local Python Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+.env
+
+# Build Artifacts
+build/
+dist/
+*.xsa
+*.bit
+*.bin
