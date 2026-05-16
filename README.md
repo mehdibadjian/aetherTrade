@@ -1,6 +1,11 @@
 # AetherTrade: Hybrid High-Frequency Trading (HFT) Platform
 
-AetherTrade is an ultra-low-latency HFT system designed to achieve sub-microsecond tick-to-trade performance. It utilizes a hybrid architecture that partitions critical paths (Fast Path) into FPGA hardware and control logic (Control Path) into highly optimized C++ software.
+![Latency](https://img.shields.io/badge/Latency-Sub--Microsecond-blueviolet)
+![Hardware](https://img.shields.io/badge/Hardware-Xilinx%20UltraScale%2B-orange)
+![Workflow](https://img.shields.io/badge/Workflow-Spec--Driven%20Development-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+AetherTrade is an ultra-low-latency hybrid HFT platform targeting Xilinx UltraScale+ FPGAs. It implements line-rate NASDAQ ITCH 5.0 parsing, URAM-based order books, and pre-trade risk checks with a high-performance C++ control path.
 
 ## 🏗️ System Architecture
 
@@ -82,4 +87,4 @@ This repository is powered by **GitHub Spec Kit** for the Gemini CLI. Use the fo
 ---
 
 ## ⚖️ License
-[Proprietary/TBD]
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
