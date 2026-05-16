@@ -2,8 +2,10 @@
 .DS_Store
 **/.DS_Store
 
-# Gemini CLI Agent Folder (contains local state/credentials)
-.gemini/
+# Gemini CLI Agent Folder
+.gemini/*
+!.gemini/commands/
+!.gemini/skills/
 
 # Spec Kit Transient State
 .specify/memory/
