@@ -1,0 +1,58 @@
+# OS X
+.DS_Store
+**/.DS_Store
+
+# Gemini CLI Agent Folder
+.gemini/*
+!.gemini/commands/
+!.gemini/skills/
+
+# Spec Kit Transient State
+.specify/memory/
+.specify/feature.json
+.specify/init-options.json
+
+# Local Python Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+.env
+.python-version
+
+# C++ Build Artifacts & Mocks
+build/
+bin/
+obj/
+out/
+*.o
+*.obj
+*.so
+*.a
+*.lib
+*.exe
+*.out
+*_test
+hls/ap_int.h
+hls/hls_stream.h
+src/zmq.hpp
+
+# Xilinx FPGA Tooling (Vivado, Vitis)
+.Xil/
+*.log
+*.jou
+*.pb
+*.str
+*.dir/
+*.rpt
+*.vdi
+*.dcp
+*.xsa
+*.bit
+*.bin
+
+# IDEs
+.vscode/
+.idea/

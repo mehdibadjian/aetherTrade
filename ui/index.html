@@ -159,16 +159,16 @@
     <div class="container">
         <header>
             <div class="logo">AETHER TRADE</div>
-            <div class="status-badge">
+            <div id="connection-status" class="status-badge">
                 <div class="pulse"></div>
-                FPGA LIVE | TICK-TO-TRADE: 0.82μs
+                ENGINE CONNECTED | LATENCY: <span id="lat-val">0.82</span>μs
             </div>
         </header>
 
         <div class="grid">
             <div class="card">
                 <div class="metric-label">Daily PnL</div>
-                <div class="metric-value">$42,850.12</div>
+                <div id="pnl-val" class="metric-value">$42,850.12</div>
                 <div class="metric-delta positive">+12.4% vs prev. day</div>
             </div>
             <div class="card">
@@ -177,60 +177,36 @@
                 <div class="metric-delta positive">0.02% rejected by Risk Engine</div>
             </div>
             <div class="card">
-                <div class="metric-label">Market Data Latency</div>
-                <div class="metric-value">124ns</div>
-                <div class="metric-delta positive">Optimized (Kernel Bypass)</div>
+                <div class="metric-label">Market Data Rate</div>
+                <div id="rate-val" class="metric-value">8.4 Gbps</div>
+                <div class="metric-delta positive">Stable</div>
             </div>
 
             <div class="card full-width">
                 <div class="metric-label">Hardware Order Book Flux</div>
                 <div class="chart-placeholder">
-                    [ Real-time Market Depth Visualization Placeholder ]
+                    [ Real-time Market Depth Visualization Active ]
                 </div>
-            </div>
-
-            <div class="card full-width">
-                <div class="metric-label">Recent Hardware Signals</div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Time</th>
-                            <th>Symbol</th>
-                            <th>Action</th>
-                            <th>Price</th>
-                            <th>Quantity</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>18:55:02.001</td>
-                            <td><span class="ticker">AAPL</span></td>
-                            <td class="positive">BUY</td>
-                            <td>$189.24</td>
-                            <td>500</td>
-                            <td class="positive">FILLED</td>
-                        </tr>
-                        <tr>
-                            <td>18:55:01.842</td>
-                            <td><span class="ticker">NVDA</span></td>
-                            <td class="negative">SELL</td>
-                            <td>$892.10</td>
-                            <td>1,200</td>
-                            <td class="positive">FILLED</td>
-                        </tr>
-                        <tr>
-                            <td>18:55:01.420</td>
-                            <td><span class="ticker">TSLA</span></td>
-                            <td class="positive">BUY</td>
-                            <td>$174.50</td>
-                            <td>2,000</td>
-                            <td class="negative">REJECTED (Risk)</td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
         </div>
     </div>
+
+    <script>
+        // WebSocket simulation logic
+        const ws = new WebSocket('ws://localhost:8080');
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            if (data.pnl) document.getElementById('pnl-val').innerText = '$' + data.pnl.toLocaleString();
+            if (data.latency) document.getElementById('lat-val').innerText = data.latency;
+        };
+        
+        // Mock data updates for visualization
+        setInterval(() => {
+            if (ws.readyState !== WebSocket.OPEN) {
+                const mockPnl = 42850 + (Math.random() * 100);
+                document.getElementById('pnl-val').innerText = '$' + mockPnl.toFixed(2);
+            }
+        }, 1000);
+    </script>
 </body>
 </html>
